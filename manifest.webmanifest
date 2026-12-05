@@ -1,0 +1,16 @@
+{
+  "name": "Mi Plan 5K | Nutrición y Fuerza",
+  "short_name": "Mi Plan 5K",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fff9f8",
+  "theme_color": "#f6b9c4",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

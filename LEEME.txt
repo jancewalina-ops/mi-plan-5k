@@ -1,0 +1,8 @@
+MI PLAN 5K - PWA DE PRUEBA
+
+1. Publicar la carpeta completa en un hosting HTTPS (por ejemplo, GitHub Pages o Cloudflare Pages). No se instala desde file://.
+2. Crear un proyecto Google Cloud, configurar pantalla de consentimiento OAuth y crear un ID de cliente OAuth de tipo aplicación web. Agregar como origen JavaScript autorizado el origen HTTPS exacto del hosting.
+3. Abrir la web, pegar el ID de cliente en Inicio y pulsar Conectar Google. Autorizar únicamente drive.appdata.
+4. En otro dispositivo, abrir la misma URL, configurar el mismo ID de cliente, iniciar sesión con la misma cuenta y sincronizar.
+
+LIMITACIONES: no está alojada ni configurada; no se ha probado autorización real. El guardado remoto usa la carpeta privada appDataFolder de Drive, no Google Sheets. Fotos solo previsualización local, sin subir a Drive. Los pasos se introducen manualmente; Mi Fitness no se integra automáticamente. En conflictos, los cambios locales prevalecen por fecha y pueden sobrescribir cambios remotos. No es todavía una sincronización robusta multi-dispositivo.
