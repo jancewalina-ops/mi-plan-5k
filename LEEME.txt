@@ -1,1 +1,1 @@
-Diseño visual v4. Subir index.html y sw.js a la raíz de GitHub. Se mantienen los datos locales; Drive todavía no está sincronizado. Las fotografías solo se previsualizan. No subir información personal al repositorio público.
+Versión visual v5. Crema predominante, azul secundario, rosa y verde para acentos. Botones claros e iconos lineales; sesiones 1-4 explicadas. Subir los cinco archivos a la raíz del repositorio GitHub Pages. Los datos siguen guardándose localmente hasta configurar Drive. No subir registros ni fotos privadas a GitHub.
