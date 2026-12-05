@@ -1,2 +1,1 @@
-Mi Plan 5K — Rediseño PWA v3
-Subir los archivos de esta carpeta a la raíz del repositorio GitHub Pages. No subir datos personales. La sincronización Google requiere configurar OAuth y no está verificada. Las fotos solo muestran vista previa. Los registros locales permanecen en el navegador porque se conserva la clave de almacenamiento anterior.
+Diseño visual v4. Subir index.html y sw.js a la raíz de GitHub. Se mantienen los datos locales; Drive todavía no está sincronizado. Las fotografías solo se previsualizan. No subir información personal al repositorio público.
