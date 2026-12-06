@@ -1,1 +1,1 @@
-Mi Plan 5K — v23. Ilustraciones corregidas: corredora de Nutrición y zapatito de Inicio. Sin cambios a formularios, datos o lógica.
+V24: Reemplaza el dibujo simplificado de Nutricion por la corredora aprobada (imagen local corredora.png). Sin cambios en los registros.
