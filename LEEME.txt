@@ -1,1 +1,1 @@
-V12 - Icono editorial crema, azul original y tipografía oscura. Se añadieron PNG de instalación normal y maskable. Tema crema solicitado a Android. IMPORTANTE: antes de desinstalar la PWA, exporta respaldo JSON desde Progreso, porque los registros se guardan localmente y podrían perderse. Sube todos los archivos al repositorio raíz.
+Mi Plan 5K — V17. Reemplaza todos los archivos en la raíz de GitHub Pages. Datos guardados localmente; Drive requiere configuración OAuth. No subas registros personales a GitHub.
