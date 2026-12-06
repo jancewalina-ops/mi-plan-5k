@@ -1,1 +1,1 @@
-V30: ilustracion completa de alimentos en Nutricion y corredora original trasladada a Entrenar. Mantiene el resto de la app v29.
+Mi Plan 5K v31. Nutrición: pauta orientativa visible, confirmación con un toque, registro alternativo con texto y fotografía, anillos de nutrientes, coherencia visual. Entrenar: ondas detrás de la corredora. La versión 30 NO contiene un menú diario detallado ni datos nutricionales completos; no se inventan. La IA de fotografías aún no está integrada.
