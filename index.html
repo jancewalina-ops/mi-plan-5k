@@ -949,84 +949,86 @@ enhance();
 #entrenar .exercise-grid{gap:15px}
 #entrenar .exercise-guide{background:#fff!important;border:1px solid #e8e7e3!important;box-shadow:0 3px 12px #3e444408!important}
 #entrenar .v38-week-note{font-size:13px;color:#687b78;margin:0 0 14px}
-</style><script id="v38-training-logic">
+</style><style id="v39-guide-style">#entrenar .v39-text-guide{background:#fff!important;border:1px solid #e8e7e3!important;min-height:190px;display:flex;flex-direction:column;gap:8px;padding:16px!important}#entrenar .v39-guide-marker{width:38px;height:38px;border-radius:13px;background:#e8f2f3;color:#476c70;display:grid;place-items:center;font-weight:700;font-size:20px}#entrenar .v39-text-guide>div:last-child{padding:0!important}#entrenar .v39-rest{font-size:12px;color:#697a78;margin:10px 0 0}</style><script id="v39-training-progression">
 (function(){
- const picker=document.getElementById('trainingWeek');
- const workoutGrid=document.getElementById('workouts');
- const guideGrid=document.querySelector('#entrenar .exercise-grid');
- if(!picker||!workoutGrid||!guideGrid)return;
- const guides={};[...guideGrid.querySelectorAll('.exercise-guide')].forEach(a=>guides[a.dataset.exercise]=a.outerHTML);
- const monday=[
-  ['Sentarse y levantarse de una silla','Flexiones contra la pared','Puente de glúteos','Plancha apoyada en pared'],
-  ['Sentarse y levantarse de una silla','Flexiones contra la pared','Elevación de talones','Bird-dog (en cuatro apoyos)'],
-  ['Subir escalón bajo','Flexiones contra la pared','Puente de glúteos','Bird-dog (en cuatro apoyos)'],
-  ['Sentarse y levantarse de una silla','Bisagra de cadera sin peso','Elevación de talones','Plancha apoyada en pared'],
-  ['Subir escalón bajo','Flexiones contra la pared','Puente de glúteos','Plancha apoyada en pared'],
-  ['Sentarse y levantarse de una silla','Bisagra de cadera sin peso','Bird-dog (en cuatro apoyos)','Elevación de talones'],
-  ['Subir escalón bajo','Flexiones contra la pared','Puente de glúteos','Bird-dog (en cuatro apoyos)'],
-  ['Sentarse y levantarse de una silla','Bisagra de cadera sin peso','Plancha apoyada en pared','Elevación de talones'],
-  ['Subir escalón bajo','Flexiones contra la pared','Puente de glúteos','Plancha apoyada en pared'],
-  ['Sentarse y levantarse de una silla','Bisagra de cadera sin peso','Bird-dog (en cuatro apoyos)','Elevación de talones'],
-  ['Subir escalón bajo','Flexiones contra la pared','Puente de glúteos','Bird-dog (en cuatro apoyos)'],
-  ['Sentarse y levantarse de una silla','Bisagra de cadera sin peso','Elevación de talones','Plancha apoyada en pared']
- ];
- const friday=[
-  ['Subir escalón bajo','Bisagra de cadera sin peso','Elevación de talones','Bird-dog (en cuatro apoyos)'],
-  ['Subir escalón bajo','Bisagra de cadera sin peso','Puente de glúteos','Plancha apoyada en pared'],
-  ['Sentarse y levantarse de una silla','Bisagra de cadera sin peso','Elevación de talones','Plancha apoyada en pared'],
-  ['Subir escalón bajo','Flexiones contra la pared','Puente de glúteos','Bird-dog (en cuatro apoyos)'],
-  ['Sentarse y levantarse de una silla','Bisagra de cadera sin peso','Elevación de talones','Bird-dog (en cuatro apoyos)'],
-  ['Subir escalón bajo','Flexiones contra la pared','Puente de glúteos','Plancha apoyada en pared'],
-  ['Sentarse y levantarse de una silla','Bisagra de cadera sin peso','Elevación de talones','Plancha apoyada en pared'],
-  ['Subir escalón bajo','Flexiones contra la pared','Puente de glúteos','Bird-dog (en cuatro apoyos)'],
-  ['Sentarse y levantarse de una silla','Bisagra de cadera sin peso','Elevación de talones','Bird-dog (en cuatro apoyos)'],
-  ['Subir escalón bajo','Flexiones contra la pared','Puente de glúteos','Plancha apoyada en pared'],
-  ['Sentarse y levantarse de una silla','Bisagra de cadera sin peso','Elevación de talones','Plancha apoyada en pared'],
-  ['Subir escalón bajo','Flexiones contra la pared','Puente de glúteos','Bird-dog (en cuatro apoyos)']
- ];
- const phases=[[1,2,5,6],[1,2,6,6],[2,2,5,6],[2,2,6,6],[3,2,4,5],[3,2,5,5],[4,2,4,4],[5,2,3,4],[7,2,3,3],[10,2,2,3],[15,2,2,2],[20,2,1,2]];
- const dates=(w,i)=>{const d=new Date(2026,11,7,12);d.setDate(d.getDate()+(w-1)*7+i);return d};
- const short=d=>d.toLocaleDateString('es-CL',{day:'numeric',month:'short'});
- const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
- const typeLabel={strength:'Fuerza',run:'Caminar y trotar',recovery:'Recuperación activa',rest:'Descanso'};
- function strength(names,w){const reps=w<=2?8:w<=4?9:w<=6?10:w<=8?11:w<=10?12:10;const sets=w<=4?2:w<=10?2:2;return names.map(n=>[n,n==='Plancha apoyada en pared'?`${sets} × ${w<=4?20:w<=8?25:30} segundos`:n==='Bird-dog (en cuatro apoyos)'?`${sets} series de ${Math.max(6,reps-2)} por lado`:n==='Subir escalón bajo'?`${sets} series de ${Math.max(8,reps-1)} por pierna`:`${sets} series de ${reps}`])}
- function weekData(w){const [jog,walk,min,max]=phases[w-1];const run=[['Caminar para calentar','5 minutos'],[`Trotar suave ${jog} min + caminar ${walk} min`,`${min}–${max} repeticiones, ritmo cómodo`],['Caminar para recuperar','5 minutos']];return [
-  {i:0,day:'Lunes',type:'strength',title:'Fuerza básica',ex:strength(monday[w-1],w)},
-  {i:1,day:'Martes',type:'recovery',title:'Recuperación activa',ex:[['Caminar a ritmo cómodo','15–25 minutos, opcional'],['Movilidad suave','5 minutos, sin dolor']]},
-  {i:2,day:'Miércoles',type:'run',title:'Caminar y trotar',ex:run},
-  {i:3,day:'Jueves',type:'recovery',title:'Recuperación activa',ex:[['Caminar a ritmo cómodo','15–25 minutos, opcional'],['Movilidad suave','5 minutos, sin dolor']]},
-  {i:4,day:'Viernes',type:'strength',title:'Fuerza y estabilidad',ex:strength(friday[w-1],w)},
-  {i:5,day:'Sábado',type:'run',title:'Caminar y trotar',ex:run},
-  {i:6,day:'Domingo',type:'rest',title:'Descanso',ex:[['Descanso y recuperación','Sin entrenamiento programado']]}
- ]}
- function guide(name){let html=guides[name];if(!html&&name.startsWith('Trotar suave'))html=guides['Trote suave 1 min + caminar 2 min'];if(!html)return '';
-  const wrapper=document.createElement('div');wrapper.innerHTML=html;const card=wrapper.firstElementChild;
-  if(name.startsWith('Trotar suave')){card.dataset.exercise=name;card.querySelector('h4').textContent=name;const p=card.querySelectorAll('p');if(p[1])p[1].innerHTML='<b>Cómo hacerlo:</b> Alterna los minutos de trote y caminata indicados en la semana seleccionada. Mantén un ritmo que te permita hablar.'}
-  return card.outerHTML;
- }
- function render(){const w=Math.max(1,Math.min(12,Number(picker.value)||1)),data=weekData(w);
-  workoutGrid.innerHTML=data.map(x=>`<article class="day v36-day v36-${x.type}"><span class="v36-date">${x.day} · ${short(dates(w,x.i))}</span><div><span class="v38-type ${x.type}">${typeLabel[x.type]}</span></div><h3>${x.title}</h3>${x.ex.map(([n,v])=>`<div class="v36-ex"><b>${n}</b><span>${v}</span></div>`).join('')}</article>`).join('');
-  const progressBox=document.querySelectorAll('#entrenar .box')[1];
-  progressBox.innerHTML=`<h3>Progresión · semana ${w} de 12</h3><p>Del ${short(dates(w,0))} al ${short(dates(w,6))}. Cada semana combina fuerza, caminata y trote, recuperación y descanso.</p><div class="v38-focus"><b>Caminar y trotar</b><p>${data[2].ex[1][0]} · ${data[2].ex[1][1]}.</p></div><div class="v38-focus"><b>Fuerza</b><p>Esta semana cambian las combinaciones de ejercicios de lunes y viernes. Consulta las tarjetas y las imágenes correspondientes.</p></div><p class="muted" style="margin-top:12px">Si una progresión se siente demasiado exigente, repite la semana anterior. Detén el ejercicio ante dolor agudo.</p>`;
-  const tracker=document.getElementById('workoutTracker');
-  tracker.querySelector('h3').textContent=`Mi seguimiento · semana ${w}`;
-  const trackerIntro=tracker.querySelector('p.muted');if(trackerIntro)trackerIntro.textContent=`Registra tu actividad del ${short(dates(w,0))} al ${short(dates(w,6))}. Cada semana conserva sus propios registros.`;
-  if(!state.workoutLog)state.workoutLog={};
-  const statuses=[['','Pendiente'],['hecho','Realicé lo planificado'],['parcial','Lo hice parcialmente'],['otro','Hice otra actividad'],['descanso','Descansé'],['no','No lo hice']];
-  const entries=data.map(x=>({...x,date:iso(dates(w,x.i)),value:state.workoutLog[iso(dates(w,x.i))]||{}}));
-  const active=entries.filter(x=>['strength','run'].includes(x.type)&&['hecho','parcial','otro'].includes(x.value.status)).length;
-  document.getElementById('trackerSummary').textContent=`${active} de 4 sesiones principales registradas esta semana`;
-  const grid=document.getElementById('trackerDays');
-  grid.innerHTML=entries.map(x=>`<div class="tracker-day trk-${x.type}" data-track-date="${x.date}"><strong>${x.day} · ${x.date.slice(8)}/${x.date.slice(5,7)}</strong><small>${x.title}</small><label>¿Qué hiciste?</label><select data-track-status>${statuses.map(([v,t])=>`<option value="${v}" ${x.value.status===v?'selected':''}>${t}</option>`).join('')}</select><label>Actividad realizada (si fue diferente)</label><input data-track-activity placeholder="Ej.: baile, caminata, bicicleta" value="${esc(x.value.activity||'')}"><label>Duración en minutos</label><input data-track-minutes type="number" min="0" max="600" placeholder="Ej.: 25" value="${esc(x.value.minutes||'')}"><label>Notas (opcional)</label><textarea data-track-note placeholder="Cómo te sentiste, molestias o cambios">${esc(x.value.note||'')}</textarea><button type="button" data-track-save>Guardar este día</button><div class="tracker-saved" role="status"></div></div>`).join('');
-  grid.querySelectorAll('[data-track-save]').forEach(button=>button.onclick=()=>{const c=button.closest('[data-track-date]'),date=c.dataset.trackDate;const value={status:c.querySelector('[data-track-status]').value,activity:c.querySelector('[data-track-activity]').value.trim(),minutes:c.querySelector('[data-track-minutes]').value,note:c.querySelector('[data-track-note]').value.trim()};if(!value.status&&!value.activity&&!value.minutes&&!value.note)delete state.workoutLog[date];else state.workoutLog[date]=value;persist();render();const saved=document.querySelector(`[data-track-date="${date}"] .tracker-saved`);if(saved)saved.textContent='Guardado en este dispositivo'});
-  const guideBox=document.querySelectorAll('#entrenar .box')[2];
-  guideBox.querySelector('h2').textContent=`Guía visual · semana ${w}`;
-  const note=guideBox.querySelector('p.muted');if(note)note.textContent='Se muestran los ejercicios de fuerza y los movimientos de caminata y trote programados para esta semana. Las ilustraciones de los intervalos muestran la técnica; los tiempos exactos aparecen en el plan.';
-  const unique=new Set();const names=[];data.filter(x=>x.type==='strength'||x.type==='run').forEach(x=>x.ex.forEach(([name])=>{if(!unique.has(name)){unique.add(name);names.push(name)}}));
-  guideGrid.innerHTML=names.map(guide).filter(Boolean).join('');
- }
- picker.addEventListener('change',()=>setTimeout(render,0));
- const oldTab=tab;tab=function(id){oldTab(id);if(id==='entrenar')setTimeout(render,0)};
- render();
+const picker=document.getElementById('trainingWeek'),grid=document.getElementById('workouts'),guidesGrid=document.querySelector('#entrenar .exercise-grid');
+if(!picker||!grid||!guidesGrid)return;
+const imageGuides={};guidesGrid.querySelectorAll('.exercise-guide').forEach(el=>imageGuides[el.dataset.exercise]=el.outerHTML);
+const v40Images={squat:"guia-rosa-01.webp",squatTempo:"guia-rosa-01.webp",squatLoad:"guia-rosa-02.webp",inclinePush:"guia-rosa-06.webp",reverseLunge:"guia-rosa-03.webp",plankIncline:"guia-rosa-08.webp",splitSquat:"guia-rosa-04.webp",stepSlow:"guia-rosa-04.webp",deadlift:"guia-rosa-09.webp",row:"guia-rosa-10.webp",rowOne:"guia-rosa-10.webp",singleBridge:"guia-rosa-12.webp",birdHold:"guia-rosa-11.webp",hipBridgeHold:"guia-rosa-12.webp",wallPush:"guia-rosa-05.webp",hipBridge:"guia-rosa-12.webp"};
+const exercise={
+ chair:['Sentarse y levantarse de una silla','Empuja el suelo con los pies y levántate sin impulsarte con los brazos.','Controla la bajada; utiliza una silla estable.'],
+ squat:['Sentadilla libre','Pies separados al ancho de las caderas; lleva la cadera atrás y abajo.','Mantén el peso repartido en ambos pies y la espalda neutra.'],
+ squatTempo:['Sentadilla con descenso lento','Desciende durante 3 segundos, pausa 1 y sube controladamente.','No sacrifiques la postura por llegar más abajo.'],
+ squatLoad:['Sentadilla con mochila','Abraza una mochila ligera al pecho y realiza la sentadilla.','Empieza con poca carga y aumenta solo si completas las series cómodamente.'],
+ wallPush:['Flexiones contra la pared','Apoya las manos a la altura del pecho; flexiona codos y empuja.','Mantén el cuerpo alineado.'],
+ inclinePush:['Flexiones inclinadas en superficie firme','Manos en una encimera o mesa muy estable; flexiona codos y empuja.','Cuanto más baja la superficie, más difícil. No uses muebles inestables.'],
+ hipBridge:['Puente de glúteos','Boca arriba, rodillas flexionadas; eleva la cadera apretando glúteos.','Evita arquear la espalda.'],
+ hipBridgeHold:['Puente de glúteos con pausa','Eleva la cadera y mantén 3 segundos antes de bajar.','Caderas niveladas y movimiento lento.'],
+ singleBridge:['Puente de glúteos unilateral asistido','Desde el puente, descarga ligeramente un pie sin perder la pelvis nivelada.','Si se tuerce la pelvis, vuelve al puente bilateral.'],
+ step:['Subir a un escalón bajo','Sube a un escalón firme y baja lentamente, alternando piernas.','Apóyate en una baranda si hace falta.'],
+ stepSlow:['Subida a escalón con bajada lenta','Sube a un escalón bajo y tarda 3 segundos en bajar.','Usa un apoyo estable para mantener el equilibrio.'],
+ hinge:['Bisagra de cadera sin peso','Rodillas ligeramente flexionadas; lleva caderas atrás con espalda neutra.','El movimiento nace en la cadera, no en la cintura.'],
+ deadlift:['Peso muerto con mochila','Sostén una mochila ligera frente a las piernas; lleva la cadera atrás y vuelve a subir.','Mantén la mochila cerca del cuerpo.'],
+ row:['Remo con mochila a dos manos','Inclina el tronco desde la cadera y lleva la mochila hacia el abdomen.','Espalda neutra; no hagas tirones.'],
+ rowOne:['Remo unilateral con mochila','Apoya una mano sobre superficie estable; rema con la otra y alterna.','Evita girar el torso.'],
+ calf:['Elevación de talones','De pie, con apoyo, sube y baja los talones lentamente.','Evita rebotar.'],
+ calfSingle:['Elevación de talones a una pierna con apoyo','Con una mano apoyada, eleva un talón y baja controladamente.','Si cuesta mantener el equilibrio, hazlo con ambos pies.'],
+ bird:['Bird-dog (en cuatro apoyos)','En cuatro apoyos, extiende brazo y pierna contrarios y vuelve al centro.','No gires la cadera.'],
+ birdHold:['Bird-dog con pausa','Extiende brazo y pierna contrarios y mantén 3 segundos.','Prioriza la estabilidad antes que la altura.'],
+ plankWall:['Plancha apoyada en pared','Apoya antebrazos en pared y mantén el tronco alineado.','Respira con normalidad.'],
+ plankIncline:['Plancha inclinada','Apoya antebrazos sobre superficie firme y mantén abdomen activo.','Evita hundir la zona lumbar.'],
+ reverseLunge:['Zancada hacia atrás con apoyo','Con una mano apoyada, lleva una pierna atrás, flexiona ambas rodillas y vuelve.','Paso corto y rango cómodo; no fuerces la rodilla.'],
+ splitSquat:['Sentadilla dividida con apoyo','Pies separados adelante y atrás; flexiona ambas rodillas verticalmente.','Usa apoyo y un rango sin dolor.'],
+ sideStep:['Paso lateral con semiflexión','Da un paso lateral y flexiona ligeramente caderas y rodillas; regresa.','Mantén las rodillas alineadas con los pies.'],
+ deadBug:['Dead bug alternado','Boca arriba, abdomen activo; extiende lentamente brazo y pierna contrarios.','Mantén la zona lumbar estable.']
+};
+const weeks=[
+ [['chair','wallPush','hipBridge','plankWall'],['step','hinge','calf','bird']],
+ [['chair','wallPush','hipBridge','bird'],['step','hinge','calf','plankWall']],
+ [['squat','wallPush','hipBridgeHold','bird'],['stepSlow','hinge','calf','plankWall']],
+ [['squat','inclinePush','hipBridgeHold','deadBug'],['reverseLunge','row','calf','bird']],
+ [['squatTempo','inclinePush','hipBridgeHold','plankIncline'],['reverseLunge','row','stepSlow','deadBug']],
+ [['squatTempo','inclinePush','singleBridge','deadBug'],['reverseLunge','row','calfSingle','plankIncline']],
+ [['squatLoad','inclinePush','singleBridge','plankIncline'],['splitSquat','deadlift','row','birdHold']],
+ [['squatLoad','inclinePush','singleBridge','deadBug'],['splitSquat','deadlift','rowOne','calfSingle']],
+ [['squatLoad','inclinePush','singleBridge','plankIncline'],['splitSquat','deadlift','rowOne','birdHold']],
+ [['squatLoad','inclinePush','singleBridge','deadBug'],['splitSquat','deadlift','rowOne','calfSingle']],
+ [['squatLoad','inclinePush','singleBridge','plankIncline'],['splitSquat','deadlift','rowOne','birdHold']],
+ [['squatLoad','inclinePush','singleBridge','deadBug'],['splitSquat','deadlift','rowOne','calfSingle']]
+];
+const phases=[[1,2,5],[1,2,6],[2,2,5],[2,2,6],[3,2,4],[3,2,5],[4,2,4],[5,2,3],[7,2,3],[10,2,2],[15,2,2],[20,2,1]];
+const date=(w,i)=>{const d=new Date(2026,11,7,12);d.setDate(d.getDate()+(w-1)*7+i);return d};
+const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const short=d=>d.toLocaleDateString('es-CL',{day:'numeric',month:'short'});
+const typeLabel={strength:'Fuerza',run:'Caminar y trotar',recovery:'Recuperación activa',rest:'Descanso'};
+function strength(keys,w){const sets=w<=3?2:w<=6?2:3;const reps=w<=3?'8–10':w<=6?'8–12':w<=9?'8–10':'10–12';return keys.map(key=>({key,name:exercise[key][0],dose:key.startsWith('plank')?`${sets} × ${w<=3?20:w<=6?25:30} segundos`:key==='bird'||key==='birdHold'||key==='deadBug'?`${sets} × 6–8 por lado`:key==='reverseLunge'||key==='splitSquat'||key==='rowOne'||key==='singleBridge'||key==='calfSingle'?`${sets} × 6–10 por lado`:`${sets} × ${reps}`}))}
+function weekData(w){const [jog,walk,repeat]=phases[w-1];const run=[{name:'Caminar para calentar',dose:'5 minutos'},{name:`Trotar ${jog} min + caminar ${walk} min`,dose:`${repeat} repeticiones, ritmo que permita hablar`},{name:'Caminar para recuperar',dose:'5 minutos'}];return [
+ {i:0,day:'Lunes',type:'strength',title:'Fuerza · cuerpo completo A',ex:strength(weeks[w-1][0],w)},
+ {i:1,day:'Martes',type:'recovery',title:'Recuperación activa',ex:[{name:'Caminata cómoda',dose:'15–25 minutos opcionales'},{name:'Movilidad suave',dose:'5 minutos'}]},
+ {i:2,day:'Miércoles',type:'run',title:'Caminar y trotar',ex:run},
+ {i:3,day:'Jueves',type:'recovery',title:'Recuperación activa',ex:[{name:'Caminata cómoda',dose:'15–25 minutos opcionales'},{name:'Movilidad suave',dose:'5 minutos'}]},
+ {i:4,day:'Viernes',type:'strength',title:'Fuerza · cuerpo completo B',ex:strength(weeks[w-1][1],w)},
+ {i:5,day:'Sábado',type:'run',title:'Caminar y trotar',ex:run},
+ {i:6,day:'Domingo',type:'rest',title:'Descanso',ex:[{name:'Descanso y recuperación',dose:'Sin sesión programada'}]}
+]}
+function guideCard(name,detail,dose,original,key){
+ if(original){const temp=document.createElement('div');temp.innerHTML=original;const card=temp.firstElementChild;card.querySelector('h4').textContent=name;const ps=card.querySelectorAll('p');if(ps[1]&&name.startsWith('Trotar '))ps[1].innerHTML='<b>Cómo hacerlo:</b> Alterna los tiempos y repeticiones indicados para esta semana, a un ritmo que permita hablar.';return card.outerHTML}
+ const picture=v40Images[key]?`<img class="exercise-card-image" loading="lazy" src="${v40Images[key]}" alt="Ilustración de ${esc(name)}">`:`<div class="v39-guide-marker" aria-hidden="true">✓</div>`;
+ return `<article class="exercise-guide v39-text-guide">${picture}<div><h4>${esc(name)}</h4><p><b>Cómo hacerlo:</b> ${esc(detail[1])}</p><p><b>Cuida la técnica:</b> ${esc(detail[2])}</p><p><b>Esta semana:</b> ${esc(dose)}</p></div></article>`;
+}
+function render(){const w=Math.max(1,Math.min(12,Number(picker.value)||1)),data=weekData(w);const [jog,walk,reps]=phases[w-1];
+ grid.innerHTML=data.map(x=>`<article class="day v36-day v36-${x.type}"><span class="v36-date">${x.day} · ${short(date(w,x.i))}</span><div><span class="v38-type ${x.type}">${typeLabel[x.type]}</span></div><h3>${x.title}</h3>${x.ex.map(e=>`<div class="v36-ex"><b>${esc(e.name)}</b><span>${esc(e.dose)}</span></div>`).join('')}${x.type==='strength'?'<p class="v39-rest">Descansa 60–90 segundos entre series. Termina con 2 repeticiones en reserva.</p>':''}</article>`).join('');
+ const progress=document.querySelectorAll('#entrenar .box')[1];progress.innerHTML=`<h3>Progresión · semana ${w} de 12</h3><p>Del ${short(date(w,0))} al ${short(date(w,6))}. Las sesiones de fuerza evolucionan en ejercicios, dificultad y series. No necesitas pasar de nivel si todavía cuesta.</p><div class="v38-focus"><b>Miércoles y sábado · resistencia</b><p>Camina 5 minutos, alterna ${jog} min de trote y ${walk} min de caminata durante ${reps} repeticiones, y camina 5 minutos al finalizar.</p></div><div class="v38-focus"><b>Lunes y viernes · fuerza</b><p>${w<=3?'Técnica y base muscular':w<=6?'Mayor amplitud, estabilidad y resistencia':w<=9?'Resistencia externa y ejercicios unilaterales':'Consolidación de fuerza con carga progresiva'}.</p></div><p class="muted">Si sientes dolor, detente. Repite la semana o reduce las series cuando sea necesario. La progresión de trote es orientativa, no una obligación.</p>`;
+ const tracker=document.getElementById('workoutTracker');tracker.querySelector('h3').textContent=`Mi seguimiento · semana ${w}`;const intro=tracker.querySelector('p.muted');if(intro)intro.textContent=`Registra cada día del ${short(date(w,0))} al ${short(date(w,6))}. Tus registros anteriores se conservan.`;
+ if(!state.workoutLog)state.workoutLog={};const statuses=[['','Pendiente'],['hecho','Realicé lo planificado'],['parcial','Lo hice parcialmente'],['otro','Hice otra actividad'],['descanso','Descansé'],['no','No lo hice']];
+ const entries=data.map(x=>({...x,dayISO:iso(date(w,x.i)),value:state.workoutLog[iso(date(w,x.i))]||{}}));
+ document.getElementById('trackerSummary').textContent=`${entries.filter(x=>['strength','run'].includes(x.type)&&['hecho','parcial','otro'].includes(x.value.status)).length} de 4 sesiones principales registradas`;
+ const tGrid=document.getElementById('trackerDays');tGrid.innerHTML=entries.map(x=>`<div class="tracker-day trk-${x.type}" data-track-date="${x.dayISO}"><strong>${x.day} · ${x.dayISO.slice(8)}/${x.dayISO.slice(5,7)}</strong><small>${x.title}</small><label>¿Qué hiciste?</label><select data-track-status>${statuses.map(([v,t])=>`<option value="${v}" ${x.value.status===v?'selected':''}>${t}</option>`).join('')}</select><label>Actividad realizada (si fue diferente)</label><input data-track-activity placeholder="Ej.: baile, caminata, bicicleta" value="${esc(x.value.activity||'')}"><label>Duración en minutos</label><input data-track-minutes type="number" min="0" max="600" placeholder="Ej.: 25" value="${esc(x.value.minutes||'')}"><label>Notas (opcional)</label><textarea data-track-note placeholder="Cómo te sentiste, molestias o cambios">${esc(x.value.note||'')}</textarea><button type="button" data-track-save>Guardar este día</button><div class="tracker-saved" role="status"></div></div>`).join('');
+ tGrid.querySelectorAll('[data-track-save]').forEach(b=>b.onclick=()=>{const c=b.closest('[data-track-date]'),key=c.dataset.trackDate;const value={status:c.querySelector('[data-track-status]').value,activity:c.querySelector('[data-track-activity]').value.trim(),minutes:c.querySelector('[data-track-minutes]').value,note:c.querySelector('[data-track-note]').value.trim()};if(!Object.values(value).some(Boolean))delete state.workoutLog[key];else state.workoutLog[key]=value;persist();render();const label=document.querySelector(`[data-track-date="${key}"] .tracker-saved`);if(label)label.textContent='Guardado en este dispositivo'});
+ const guideBox=document.querySelectorAll('#entrenar .box')[2];guideBox.querySelector('h2').textContent=`Guía de ejercicios · semana ${w}`;const note=guideBox.querySelector('p.muted');if(note)note.textContent='Las ilustraciones originales se conservan donde corresponden. Las ilustraciones muestran la postura de referencia; consulta las instrucciones específicas de cada variante.';
+ const keys=new Set(),guideItems=[];data.filter(x=>x.type==='strength'||x.type==='run').forEach(x=>x.ex.forEach(e=>{const key=e.key||e.name;if(!keys.has(key)){keys.add(key);guideItems.push(e)}}));
+ guidesGrid.innerHTML=guideItems.map(e=>{if(e.key){return guideCard(e.name,exercise[e.key],e.dose,imageGuides[e.name],e.key)}const original=e.name.startsWith('Trotar ')?imageGuides['Trote suave 1 min + caminar 2 min']:imageGuides[e.name];return guideCard(e.name,[e.name,'Sigue los tiempos indicados en la tarjeta de entrenamiento.','Mantén un ritmo cómodo.'],e.dose,original)}).join('');
+}
+picker.addEventListener('change',()=>setTimeout(render,0));const oldTab=tab;tab=function(id){oldTab(id);if(id==='entrenar')setTimeout(render,0)};render();
 })();
 </script></body></html>
