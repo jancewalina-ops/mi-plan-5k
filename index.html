@@ -41,6 +41,36 @@
 .v19-goals{display:grid;gap:9px}.v19-goal{display:flex;align-items:center;gap:12px;border-radius:15px;background:#f8faf8;padding:13px}.v19-goal-icon{height:39px;width:39px;flex:none;border-radius:12px;display:grid;place-items:center;font-size:19px}.v19-goal strong{display:block;font-size:.93rem}.v19-goal small{display:block;color:#687a78;margin-top:2px}.v19-goal-state{margin-left:auto;flex:none;font-size:.76rem;font-weight:750;color:#5b6f6b}
 .v19-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.v19-fields label,.v19-note{display:flex;flex-direction:column;gap:6px;font-size:.85rem;font-weight:650;color:#3c5150}.v19-fields input,.v19-fields select,.v19-note textarea{width:100%;box-sizing:border-box;border:1px solid #dce6e3;border-radius:12px;padding:12px;background:#fff;color:#283d3b;font:inherit}.v19-note{margin:14px 0}.v19-primary{background:#FFE696!important;border:0!important;color:#263d3a!important;border-radius:13px!important;padding:13px 18px!important;font-weight:750!important}.v19-status{display:block;margin-top:9px;font-size:.82rem;color:#4b766f}
 @media(max-width:380px){.v19-fields{grid-template-columns:1fr}}
+
+/* V19.3: etiquetas y controles comparten filas de altura idéntica */
+#dayCloseForm .v19-fields > label.v19-sleep-field {
+  display:grid !important;
+  grid-template-rows: 3.4em 56px !important;
+  align-content:start !important;
+  align-items:stretch !important;
+  justify-content:stretch !important;
+  gap:8px !important;
+  min-width:0 !important;
+}
+#dayCloseForm .v19-fields > label.v19-sleep-field > span {
+  display:flex !important;
+  align-items:end !important;
+  height:3.4em !important;
+  min-height:0 !important;
+  line-height:1.35 !important;
+}
+#dayCloseForm .v19-fields > label.v19-sleep-field > input,
+#dayCloseForm .v19-fields > label.v19-sleep-field > select {
+  display:block !important;
+  width:100% !important;
+  height:56px !important;
+  min-height:56px !important;
+  max-height:56px !important;
+  margin:0 !important;
+  box-sizing:border-box !important;
+  align-self:stretch !important;
+}
+
 </style><style>
 /* Paleta pastel de referencia: rosa, jazmín, ámbar suave y azul claro */
 :root{color:#423b42;background:#fff9f8}
