@@ -1,3 +1,1 @@
-V25: Corredora con ambos zapatos completos y sin lineas adicionales. Conserva el resto de la app y sus registros.
-
-V26: zapatilla de Inicio redibujada, contorno y suela nivelados. Resto de funciones intactas.
+Versión 27: zapatilla de Inicio redibujada con margen visible, sin recortes. Conserva funciones y corredora de Nutrición.
