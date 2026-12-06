@@ -1,1 +1,1 @@
-Versión 29: zapatilla de Inicio ampliada aproximadamente 33%, manteniendo proporciones, sin alterar el resto de la aplicación.
+V30: ilustracion completa de alimentos en Nutricion y corredora original trasladada a Entrenar. Mantiene el resto de la app v29.
