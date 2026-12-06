@@ -1,1 +1,3 @@
 Versión 27: zapatilla de Inicio redibujada con margen visible, sin recortes. Conserva funciones y corredora de Nutrición.
+
+V28: zapatilla ilustrada nueva en Inicio, sin cambiar ondas ni registros.
