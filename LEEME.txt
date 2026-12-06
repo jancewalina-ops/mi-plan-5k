@@ -1,1 +1,3 @@
 Mi Plan 5K v32 — Reordenamiento de Nutrición: encabezado, fecha y pauta de cuatro comidas primero; anillos nutricionales después; lista de compras y favoritas al final. Se elimina el listado de pauta duplicado y se conserva el consejo para el trayecto. La pauta sigue siendo orientativa: falta cargar el menú real fechado de 12 semanas. La IA de fotografías no está integrada.
+
+V33: tarjetas de Nutrición en una columna en móviles; cabecera, estado y botones proporcionados. Sin cambios en datos ni lógica de registro.
