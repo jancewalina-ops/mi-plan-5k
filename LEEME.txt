@@ -1,1 +1,3 @@
 Mi Plan 5K — Nutrición 2.0 V20. Sube todos los archivos a la raíz de GitHub Pages. Registros y favoritos usan el almacenamiento local existente. Fotos: IndexedDB local del navegador, NO incluidas en respaldo JSON ni sincronizadas con Drive. Exporta un respaldo JSON antes de actualizar.
+
+V22: Diseño minimalista de Nutrición inspirado en Inicio; conserva registros y funciones de V21.
