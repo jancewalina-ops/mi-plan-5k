@@ -1,1 +1,1 @@
-Mi Plan 5K V19. Sube todos estos archivos a la raíz de la rama main de GitHub Pages. Los datos permanecen en el almacenamiento local del navegador. Antes de sustituir la versión, exporta un respaldo JSON desde Ajustes. Google Drive requiere configuración OAuth y autorización.
+Mi Plan 5K — Nutrición 2.0 V20. Sube todos los archivos a la raíz de GitHub Pages. Registros y favoritos usan el almacenamiento local existente. Fotos: IndexedDB local del navegador, NO incluidas en respaldo JSON ni sincronizadas con Drive. Exporta un respaldo JSON antes de actualizar.
