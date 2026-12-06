@@ -1,1 +1,1 @@
-Mi Plan 5K v18. Pestaña Progreso renovada: tendencias reales, historial y peso. Respaldo trasladado a Ajustes. Sustituye todos los archivos del repositorio.
+Mi Plan 5K V19. Sube todos estos archivos a la raíz de la rama main de GitHub Pages. Los datos permanecen en el almacenamiento local del navegador. Antes de sustituir la versión, exporta un respaldo JSON desde Ajustes. Google Drive requiere configuración OAuth y autorización.
