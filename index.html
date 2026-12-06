@@ -926,4 +926,139 @@ const save=document.getElementById('saveMeals');save.addEventListener('click',()
  state.meals[day]=entries;persist();nutritionRings();
 });
 enhance();
-})();</script></body></html>
+})();</script>
+<style id="v37-training-unify">
+#entrenar #workouts .v36-day{border:1.5px solid transparent!important;border-left-width:1.5px!important;box-shadow:none!important;position:relative}
+#entrenar #workouts .v36-day::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:5px;border-radius:999px;background:currentColor;opacity:.95}
+#entrenar #workouts .v36-strength{color:#9b8442!important;background:#fff8df!important;border-color:#f1df96!important}
+#entrenar #workouts .v36-strength h3,#entrenar #workouts .v36-strength b{color:#3d3523!important}
+#entrenar #workouts .v36-run{color:#6aaab1!important;background:#edf6f7!important;border-color:#bddcdf!important}
+#entrenar #workouts .v36-run h3,#entrenar #workouts .v36-run b{color:#23464b!important}
+#entrenar #workouts .v36-recovery{color:#aeb452!important;background:#f7f8ea!important;border-color:#dfe3a4!important}
+#entrenar #workouts .v36-recovery h3,#entrenar #workouts .v36-recovery b{color:#444824!important}
+#entrenar #workouts .v36-rest{color:#e3aab4!important;background:#fff3f5!important;border-color:#f4cfd5!important}
+#entrenar #workouts .v36-rest h3,#entrenar #workouts .v36-rest b{color:#5d4250!important}
+#entrenar #workouts .v36-date{color:#60716f!important}
+#entrenar .workout-tracker{background:#fff;border:1px solid var(--border);border-radius:20px;padding:23px}
+#entrenar .tracker-head{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+#entrenar .tracker-head p{margin:0;color:var(--muted);font-size:13px}
+#entrenar .tracker-day{border:1.5px solid transparent;position:relative;overflow:hidden}
+#entrenar .tracker-day::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;border-radius:18px}
+#entrenar .tracker-day.trk-strength{background:#fffaf0;border-color:#f1df96}
+#entrenar .tracker-day.trk-strength::before{background:#ffe696}
+#entrenar .tracker-day.trk-run{background:#f2fafb;border-color:#bddcdf}
+#entrenar .tracker-day.trk-run::before{background:#bad6da}
+#entrenar .tracker-day.trk-recovery{background:#fbfbf1;border-color:#dfe3a4}
+#entrenar .tracker-day.trk-recovery::before{background:#dddd7b}
+#entrenar .tracker-day.trk-rest{background:#fff5f6;border-color:#f4cfd5}
+#entrenar .tracker-day.trk-rest::before{background:#ffdbdf}
+#entrenar .tracker-day button{font-weight:700}
+#entrenar .tracker-day.trk-strength button{background:#ffe696!important;color:#4f4523!important}
+#entrenar .tracker-day.trk-run button{background:#bad6da!important;color:#244c55!important}
+#entrenar .tracker-day.trk-recovery button{background:#dddd7b!important;color:#4c5021!important}
+#entrenar .tracker-day.trk-rest button{background:#ffdbdf!important;color:#69485a!important}
+#entrenar .tracker-day strong{padding-right:40px}
+#entrenar .tracker-day small{line-height:1.45}
+#entrenar .exercise-grid.dynamic-guides{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+#entrenar .v37-week-focus{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:14px}
+#entrenar .v37-focus-card{border-radius:16px;padding:14px 15px;border:1px solid transparent}
+#entrenar .v37-focus-card b{display:block;margin-bottom:4px}
+#entrenar .v37-focus-card small{display:block;color:#667873}
+#entrenar .v37-focus-card.focus-run{background:#eef7f8;border-color:#bddcdf}
+#entrenar .v37-focus-card.focus-strength{background:#fff8df;border-color:#f1df96}
+#entrenar .v37-focus-card.focus-recovery{background:#f7f8ea;border-color:#dfe3a4}
+#entrenar .v37-guides-note{margin:0 0 14px;color:var(--muted);font-size:13px}
+</style>
+
+<script id="v37-training-logic">
+(function(){
+ const picker=document.getElementById('trainingWeek');
+ if(!picker)return;
+ const trainingStart=new Date(2026,11,7,12);
+ const guideGrid=document.querySelector('#entrenar .exercise-grid');
+ const guideBox=document.querySelectorAll('#entrenar .box')[2];
+ const progressBox=document.querySelectorAll('#entrenar .box')[1];
+ const guideTemplates={};
+ [...guideGrid.querySelectorAll('.exercise-guide')].forEach(article=>{guideTemplates[article.dataset.exercise]=article.outerHTML});
+ function tDate(week,day){const d=new Date(trainingStart);d.setDate(d.getDate()+(week-1)*7+day);return d}
+ function short(d){return d.toLocaleDateString('es-CL',{day:'numeric',month:'short',year:'numeric'})}
+ function long(d){return d.toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long'})}
+ function strengthAdjust(list,w){const plus=w<=2?0:w<=4?1:w<=8?2:3;return list.map(([name,value])=>[name,value.replace(/(\d+) series de (\d+)(?:–(\d+))?/g,(_,sets,lo,hi)=>`${sets} series de ${Number(lo)+plus}${hi?'–'+(Number(hi)+plus):''}`)])}
+ function intervals(w){const phases=[[1,2,5,6],[1,2,6,6],[2,2,5,6],[2,2,6,6],[3,2,4,5],[3,2,5,5],[4,2,4,4],[5,2,3,4],[7,2,3,3],[10,2,2,3],[15,2,2,2],[20,2,1,2]];const [jog,walk,min,max]=phases[w-1];return {jog,walk,min,max,title:`Trotar suave ${jog} min + caminar ${walk} min`,prescription:`${min}–${max} repeticiones · ritmo que permita hablar`}}
+ const mondayBase=[['Sentarse y levantarse de una silla','2 series de 8–10'],['Flexiones contra la pared','2 series de 8–10'],['Puente de glúteos','2 series de 10–12'],['Plancha apoyada en pared','2 × 20 segundos']];
+ const fridayBase=[['Subir escalón bajo','2 series de 8 por pierna'],['Bisagra de cadera sin peso','2 series de 10'],['Elevación de talones','2 series de 12'],['Bird-dog (en cuatro apoyos)','2 series de 6 por lado']];
+ function getWeekData(w){const run=intervals(w);return [
+  {day:'Lunes',type:'strength',date:tDate(w,0),title:'Fuerza básica',planned:'Fuerza básica',ex:strengthAdjust(mondayBase,w)},
+  {day:'Martes',type:'recovery',date:tDate(w,1),title:'Recuperación activa',planned:'Recuperación activa',ex:[['Caminar a ritmo cómodo','15–25 minutos, opcional'],['Movilidad suave','5 minutos, sin dolor']]},
+  {day:'Miércoles',type:'run',date:tDate(w,2),title:'Caminar y trotar',planned:'Caminar y trotar',ex:[['Caminar para calentar','5 minutos'],[run.title,run.prescription],['Caminar para recuperar','5 minutos']]},
+  {day:'Jueves',type:'recovery',date:tDate(w,3),title:'Recuperación activa',planned:'Recuperación activa',ex:[['Caminar a ritmo cómodo','15–25 minutos, opcional'],['Movilidad suave','5 minutos, sin dolor']]},
+  {day:'Viernes',type:'strength',date:tDate(w,4),title:'Fuerza y estabilidad',planned:'Fuerza y estabilidad',ex:strengthAdjust(fridayBase,w)},
+  {day:'Sábado',type:'run',date:tDate(w,5),title:'Caminar y trotar',planned:'Caminar y trotar',ex:[['Caminar para calentar','5 minutos'],[run.title,run.prescription],['Caminar para recuperar','5 minutos']]},
+  {day:'Domingo',type:'rest',date:tDate(w,6),title:'Descanso',planned:'Descanso',ex:[['Descanso y recuperación','Sin entrenamiento programado']]}
+ ]}
+ function cloneGuide(name,currentRunTitle){
+   let html='';
+   if(guideTemplates[name]) html=guideTemplates[name];
+   else if((name.startsWith('Trotar suave')||name.startsWith('Trote suave')) && guideTemplates['Trote suave 1 min + caminar 2 min']) html=guideTemplates['Trote suave 1 min + caminar 2 min'];
+   if(!html) return '';
+   const temp=document.createElement('div'); temp.innerHTML=html.trim();
+   const article=temp.firstElementChild;
+   if(name.startsWith('Trotar suave')||name.startsWith('Trote suave')){
+      article.dataset.exercise=name;
+      const title=article.querySelector('h4'); if(title) title.textContent=currentRunTitle||name;
+      const how=article.querySelectorAll('p')[1]; if(how) how.innerHTML='<b>Cómo hacerlo:</b> Alterna los tiempos indicados en la semana seleccionada, manteniendo un ritmo cómodo que te permita hablar.';
+   }
+   return article.outerHTML;
+ }
+ function renderGuides(weekData){
+   const runTitle=(weekData.find(x=>x.type==='run')?.ex[1]?.[0])||'Trote suave + caminata';
+   const order=[]; const seen=new Set();
+   weekData.forEach(day=>day.ex.forEach(([name])=>{ if(day.type==='recovery'||day.type==='rest') return; const key=(name.startsWith('Trotar suave')||name.startsWith('Trote suave'))?'__run__':name; if(seen.has(key)) return; seen.add(key); order.push(key==='__run__'?name:key); }));
+   const cards=order.map(name=>cloneGuide(name,runTitle)).filter(Boolean).join('');
+   guideBox.querySelector('h2').textContent='Guía visual de la semana seleccionada';
+   const note=guideBox.querySelector('.v37-guides-note')||document.createElement('p');
+   note.className='v37-guides-note';
+   note.textContent='Estas imágenes y explicaciones corresponden a los ejercicios y movimientos de la semana que elegiste arriba.';
+   const grid=guideBox.querySelector('.exercise-grid');
+   grid.classList.add('dynamic-guides');
+   grid.innerHTML=cards;
+   const heading=guideBox.querySelector('p.muted');
+   if(heading) heading.replaceWith(note); else guideBox.insertBefore(note,grid);
+ }
+ function renderFocus(weekData,w){
+   const run=weekData.find(x=>x.type==='run');
+   const strength=weekData.find(x=>x.day==='Lunes');
+   progressBox.innerHTML=`<h3>Qué toca en la semana ${w}</h3><p><b>Fechas:</b> del ${short(weekData[0].date)} al ${short(weekData[6].date)}. Lunes y viernes se trabaja fuerza; miércoles y sábado haces la sesión de caminar y trotar; martes y jueves son de recuperación activa; domingo es descanso.</p><div class="v37-week-focus"><div class="v37-focus-card focus-run"><b>Miércoles y sábado</b><small>${run.ex[1][0]}</small><small>${run.ex[1][1]}</small></div><div class="v37-focus-card focus-strength"><b>Fuerza de la semana</b><small>${strength.ex[0][0]} · ${strength.ex[0][1]}</small><small>${strength.ex[1][0]} · ${strength.ex[1][1]}</small></div><div class="v37-focus-card focus-recovery"><b>Martes y jueves</b><small>Caminar suave 15–25 min y movilidad 5 min.</small><small>Domingo: descanso.</small></div></div><p class="muted" style="margin-top:14px">Si una semana te resulta pesada, repítela antes de avanzar. El plan es progresivo y debe adaptarse a cómo te sientas.</p>`;
+ }
+ function renderTracker(weekData){
+   if(!state.workoutLog) state.workoutLog={};
+   const statuses=[['','Pendiente'],['hecho','Realicé lo planificado'],['parcial','Lo hice parcialmente'],['otro','Hice otra actividad'],['descanso','Descansé'],['no','No lo hice']];
+   const entries=weekData.map(d=>{const iso=d.date.toISOString().slice(0,10);return {...d,iso,value:state.workoutLog[iso]||{}}});
+   const activeDone=entries.filter(x=>['strength','run'].includes(x.type)&&['hecho','parcial','otro'].includes(x.value.status)).length;
+   const allActive=entries.filter(x=>['hecho','parcial','otro'].includes(x.value.status)).length;
+   const tracker=document.getElementById('workoutTracker');
+   const summary=document.getElementById('trackerSummary');
+   const grid=document.getElementById('trackerDays');
+   let head=tracker.querySelector('.tracker-head');
+   if(!head){head=document.createElement('div');head.className='tracker-head';tracker.insertBefore(head,summary)}
+   head.innerHTML=`<div><h3 style="margin:0 0 4px">Mi seguimiento de la semana seleccionada</h3><p>Registra cómo te fue en cada fecha de la semana elegida.</p></div><p>${long(weekData[0].date)} · ${long(weekData[6].date)}</p>`;
+   summary.textContent=`${activeDone} de 4 sesiones principales registradas con actividad · ${allActive} días activos en esta semana`;
+   grid.innerHTML=entries.map(x=>`<div class="tracker-day trk-${x.type}" data-track-date="${x.iso}"><strong>${x.day} · ${x.iso.slice(8,10)}/${x.iso.slice(5,7)}</strong><small>${x.planned}</small><label>¿Qué hiciste?</label><select data-track-status>${statuses.map(([v,t])=>`<option value="${v}" ${x.value.status===v?'selected':''}>${t}</option>`).join('')}</select><label>Actividad realizada (si fue diferente)</label><input data-track-activity placeholder="Ej.: baile, caminata, bicicleta" value="${esc(x.value.activity||'')}"><label>Duración en minutos</label><input data-track-minutes type="number" min="0" max="600" placeholder="Ej.: 25" value="${esc(x.value.minutes||'')}"><label>Notas (opcional)</label><textarea data-track-note placeholder="Cómo te sentiste, molestias o cambios">${esc(x.value.note||'')}</textarea><button type="button" data-track-save>Guardar este día</button><div class="tracker-saved" role="status"></div></div>`).join('');
+   grid.querySelectorAll('[data-track-save]').forEach(b=>b.onclick=()=>{
+      const c=b.closest('[data-track-date]'),date=c.dataset.trackDate;
+      const value={status:c.querySelector('[data-track-status]').value,activity:c.querySelector('[data-track-activity]').value.trim(),minutes:c.querySelector('[data-track-minutes]').value,note:c.querySelector('[data-track-note]').value.trim()};
+      if(!value.status&&!value.activity&&!value.minutes&&!value.note) delete state.workoutLog[date]; else state.workoutLog[date]=value;
+      persist(); renderSelectedWeek();
+      const saved=document.querySelector(`[data-track-date="${date}"] .tracker-saved`); if(saved) saved.textContent='Guardado en este dispositivo';
+   });
+ }
+ function renderSelectedWeek(){
+   const w=Number(picker.value)||1; const data=getWeekData(w);
+   renderFocus(data,w); renderTracker(data); renderGuides(data);
+ }
+ picker.addEventListener('change',()=>setTimeout(renderSelectedWeek,0));
+ const oldTab=tab; tab=function(id){oldTab(id); if(id==='entrenar') setTimeout(renderSelectedWeek,0)};
+ renderSelectedWeek();
+})();
+</script>
+</body></html>
