@@ -1,1 +1,1 @@
-Mi Plan 5K — V17. Reemplaza todos los archivos en la raíz de GitHub Pages. Datos guardados localmente; Drive requiere configuración OAuth. No subas registros personales a GitHub.
+Mi Plan 5K v18. Pestaña Progreso renovada: tendencias reales, historial y peso. Respaldo trasladado a Ajustes. Sustituye todos los archivos del repositorio.
