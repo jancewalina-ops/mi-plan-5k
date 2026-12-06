@@ -1,1 +1,1 @@
-Mi Plan 5K V41. Guías nuevas en estilo rosa/azul grisáceo, basadas en la referencia aprobada. Copiar archivos al directorio raíz de GitHub Pages.
+V42: corrige la subida a Google Drive, incluye registros de entrenamiento al recuperar, confirma antes de combinar y explica cómo configurar OAuth. No sincroniza fotografías.
